@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcams Warth / Lech / Arlberg</title>
+<style>
+  :root { --bg:#10151c; --card:#1a222d; --text:#eef2f6; --accent:#5ec2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { padding:16px 20px 4px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:1.25rem; font-weight:600; }
+  header small { opacity:.6; }
+  .tile-target { display:flex; align-items:center; gap:8px; font-size:.875rem; }
+  .tile-target select { padding:5px 8px; border:1px solid #465363; border-radius:5px; background:var(--card); color:var(--text); font:inherit; }
+  .version { opacity:.7; color: rgb(111, 161, 190); display:flex; align-items:baseline; gap:.35em; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(620px,1fr)); gap:12px; padding:16px 20px 28px; }
+  .tile { position:relative; display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:var(--card);
+          color:inherit; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.4); transition:transform .15s, box-shadow .15s; }
+  .tile:hover, .tile:focus-visible { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.6); outline:2px solid var(--accent); }
+  .tile img { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; pointer-events:none; background:var(--card); }
+  /* iframes renderen op vaste desktopgrootte en worden met JS verkleind tot de tegel */
+  .tile iframe { position:absolute; top:0; left:0; width:1280px; height:720px; border:0; pointer-events:none;
+                 background:var(--card); transform-origin:0 0; }
+  .label { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 8px; font-size:0.9rem; font-weight:500;
+           background:linear-gradient(transparent, rgba(0,0,0,0.75)); display:flex; justify-content:space-between; gap:8px; }
+  .label span:last-child { opacity:.7; font-size:.75rem; white-space:nowrap; }
+  @media (max-width:480px){ .grid{ grid-template-columns:1fr; padding:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Webcams - Warth · Lech · Arlberg</h1>
+  <!-- <small>Klik op een webcam om hem groot in een nieuw tabblad te openen</small> -->
+  <!-- <small>Klik op een webcam om hem te openen</small> -->
+   <small>
+  <label class="tile-target" for="tile-target">
+    Klik op een webcam om hem te openen in
+    <select id="tile-target">
+      <option value="_self">Huidig venster</option>
+      <option value="_blank">Nieuw venster</option>
+    </select>
+  </label>
+</small>
+  <small class="version"><span>lastMod</span><span id="lMod"></span></small>
+</header>
+<main class="grid" id="grid"></main>
+
+<script>
+const formatLastModified = value => {
+  const date = new Date(value);
+  const pad = number => String(number).padStart(2, "0");
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}.${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+};
+document.getElementById("lMod").textContent = formatLastModified(document.lastModified);
+const cams = [
+  { name:"Wolfegg Warth", url:"https://wolfegg-warth.webcam-livestream.at/webcam/", embed:"img", img:"https://wolfegg-warth.webcam-livestream.at/webcam/" },
+  { name:"Skischule Warth", url:"https://skischule-warth.webcam-livestream.at", embed:"img", img:"https://skischule-warth.webcam-livestream.at" },
+  // { name:"Walserberg", url:"https://cams.tourispo.com/images/ecu/content/c_webcam/80478/n24246_l.jpg", embed:"img", img:"https://cams.tourispo.com/images/ecu/content/c_webcam/80478/n24246_l.jpg" },
+  { name:"Walserberg-Tannberg", url:"https://www.walserberg.at/webcam/tannberg1.jpg", embed:"img", img:"https://www.walserberg.at/webcam/tannberg1.jpg" },
+  { name:"Steffisalp ", url:"https://webtv.feratel.com/webtv/?cam=5816&t=9&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Wartherhorn", url:"https://webtv.feratel.com/webtv/?cam=5815&t=9&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Jaegeralpe", url:"https://livecam.jaegeralpe.at/jaegeralpe1.jpg", embed:"img", img:"https://livecam.jaegeralpe.at/jaegeralpe1.jpg" },
+  { name:"Jaegeralpe", url:"https://livecam.jaegeralpe.at/jaegeralpe2.jpg", embed:"img", img:"https://livecam.jaegeralpe.at/jaegeralpe2.jpg" },
+  { name:"Hochalpe", url:"https://livecam.jaegeralpe.at/hochalpe1.jpg", embed:"img", img:"https://livecam.jaegeralpe.at/hochalpe1.jpg" },
+  { name:"Widdersteinhütte", url:"https://warth-schroecken.panomax.com/widdersteinhuette/?hotspot=0", embed:"iframe" },
+  { name:"Salober - Tal", url:"https://warth-schroecken.panomax.com/tal/?hotspot=0", embed:"iframe" },
+  { name:"Salober - Berg", url:"https://warth-schroecken.panomax.com/berg/?hotspot=0", embed:"iframe" },
+  { name:"Körbersee", url:"https://www.foto-webcam.eu/webcam/koerbersee/", embed:"img", img:"https://www.foto-webcam.eu/webcam/koerbersee/current/640.jpg" },
+  { name:"Kriegerhorn", url:"https://kriegerhorn.skiarlberg.at/?hotspot=0", embed:"iframe" },
+  { name:"Pension Bergland", url:"https://www.foto-webcam.eu/webcam/oberlech/", embed:"img", img:"https://www.foto-webcam.eu/webcam/oberlech/current/640.jpg" },
+  { name:"Mohnenfluh", url:"https://www.foto-webcam.eu/webcam/mohnenfluh/", embed:"img", img:"https://www.foto-webcam.eu/webcam/mohnenfluh/current/640.jpg" },
+  { name:"Chalet Anna Maria", url:"https://www.foto-webcam.eu/webcam/annamarialech/", embed:"img", img:"https://www.foto-webcam.eu/webcam/annamarialech/current/640.jpg" },
+  { name:"Strolz", url:"https://strolz.panomax.com/?hotspot=0", embed:"iframe" },
+  { name:"Haldenhof", url:"https://www.foto-webcam.eu/webcam/haldenhof/", embed:"img", img:"https://www.foto-webcam.eu/webcam/haldenhof/current/640.jpg" },
+  { name:"Rüfikopf", url:"https://www.foto-webcam.eu/webcam/ruefikopf/", embed:"img", img:"https://www.foto-webcam.eu/webcam/ruefikopf/current/640.jpg" },
+  { name:"Lech am ArlBerg", url:"https://www.foto-webcam.eu/webcam/lech/", embed:"img", img:"https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
+  { name:"Lech-Flühen", url:"https://webtv.feratel.com/webtv/?cam=5810&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Oberlech - Goldener Berg", url:"https://goldenerberg.panomax.com/?hotspot=0", embed:"iframe" },
+  { name:"Oberlech", url:"https://webtv.feratel.com/webtv/?cam=5812&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Trittkopf", url:"https://webtv.feratel.com/webtv/?cam=5811&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Seekopf", url:"https://webtv.feratel.com/webtv/?cam=5813&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+  { name:"Zug", url:"https://webtv.feratel.com/webtv/?cam=5814&design=v5&c0=0&c2=1&lg=nl&s=0", embed:"iframe" },
+
+  { name:"Stuben", url:"https://www.foto-webcam.eu/webcam/stuben/", embed:"img", img:"https://www.foto-webcam.eu/webcam/stuben/current/640.jpg" },
+  { name:"Stuben", url:"https://stuben.panomax.com/?hotspot=0", embed:"iframe" },
+ 
+  { name:"Knitteltirol", url:"https://www.knitteltirol.at/files/content/webcam/webcam.jpg", embed:"img", img:"https://www.knitteltirol.at/files/content/webcam/webcam.jpg" }
+];
+
+const grid = document.getElementById("grid");
+const tileTarget = document.getElementById("tile-target");
+const bust = u => u + (u.includes("?") ? "&" : "?") + "t=" + Date.now();
+
+for (const c of cams) {
+  const a = document.createElement("a");
+  a.className = "tile";
+  a.href = c.url;
+  a.target = tileTarget.value;
+  a.rel = "noopener noreferrer";
+  a.title = c.name 
+
+  let media;
+  if (c.embed === "img") {
+    media = document.createElement("img");
+    media.alt = c.name;
+    media.loading = "lazy";
+    media.src = bust(c.img);
+    media.dataset.src = c.img;
+  } else {
+    media = document.createElement("iframe");
+    media.src = c.url;
+    media.loading = "lazy";
+    media.title = c.name;
+    media.setAttribute("scrolling", "no");
+  }
+  a.appendChild(media);
+
+  const l = document.createElement("div");
+  l.className = "label";
+  // l.innerHTML = `<span></span><span>↗ groot</span>`;
+  l.innerHTML = `<span></span><span></span>`;
+  l.firstChild.textContent = c.name;
+  a.appendChild(l);
+  grid.appendChild(a);
+}
+
+tileTarget.addEventListener("change", () => {
+  document.querySelectorAll(".tile").forEach(tile => { tile.target = tileTarget.value; });
+});
+
+// Iframes (1280x720) verkleinen zodat ze precies in hun tegel passen
+const RENDER_W = 1280;
+const ro = new ResizeObserver(entries => {
+  for (const e of entries) {
+    const f = e.target.querySelector("iframe");
+    if (f) f.style.transform = `scale(${e.contentRect.width / RENDER_W})`;
+  }
+});
+document.querySelectorAll(".tile").forEach(t => ro.observe(t));
+
+// Beelden elke 2 minuten verversen 60000 ms * 2 = 120000 ms
+setInterval(() => { document.querySelectorAll("img[data-src]").forEach(i => i.src = bust(i.dataset.src));}, 120000);
+</script>
+</body>
+</html>
