@@ -163,7 +163,7 @@
 </head>
 
 <body>
-  <header>
+  <header style="background: #282828;">
     <h1>Webcams · Warth and surroundin&#487s ·</h1>
     <small>
       <label class="tile-target" for="tile-target">
@@ -197,7 +197,8 @@
       { name: "Widdersteinhütte", url: "https://warth-schroecken.panomax.com/widdersteinhuette/?hotspot=0", embed: "iframe" },
       { name: "Salober - Tal", url: "https://warth-schroecken.panomax.com/tal/?hotspot=0", embed: "iframe" },
       { name: "Salober - Berg", url: "https://warth-schroecken.panomax.com/berg/?hotspot=0", embed: "iframe" },
-      { name: "Körbersee", url: "https://www.foto-webcam.eu/webcam/koerbersee/", embed: "img", img: "https://www.foto-webcam.eu/webcam/koerbersee/current/640.jpg" },
+      // { name: "Körbersee", url: "https://www.foto-webcam.eu/webcam/koerbersee/", embed: "img", img: "https://www.foto-webcam.eu/webcam/koerbersee/current/640.jpg" },
+      { name: "Körbersee", url: "https://www.foto-webcam.eu/page/kamera.html?cam=koerbersee", embed: "img", img: "https://www.foto-webcam.eu/webcam/koerbersee/current/640.jpg" },
       { name: "Kriegerhorn", url: "https://kriegerhorn.skiarlberg.at/?hotspot=0", embed: "iframe" },
       { name: "Pension Bergland", url: "https://www.foto-webcam.eu/webcam/oberlech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/oberlech/current/640.jpg" },
       { name: "Mohnenfluh", url: "https://www.foto-webcam.eu/webcam/mohnenfluh/", embed: "img", img: "https://www.foto-webcam.eu/webcam/mohnenfluh/current/640.jpg" },
@@ -205,8 +206,10 @@
       { name: "Strolz", url: "https://strolz.panomax.com/?hotspot=0", embed: "iframe" },
       { name: "Schmelzhof", url: "https://www.foto-webcam.eu/webcam/schmelzhof/", embed: "img", img: "https://www.foto-webcam.eu/webcam/schmelzhof/current/640.jpg" },
       { name: "Haldenhof", url: "https://www.foto-webcam.eu/webcam/haldenhof/", embed: "img", img: "https://www.foto-webcam.eu/webcam/haldenhof/current/640.jpg" },
-      { name: "Rüfikopf", url: "https://www.foto-webcam.eu/webcam/ruefikopf/", embed: "img", img: "https://www.foto-webcam.eu/webcam/ruefikopf/current/640.jpg" },
-      { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/webcam/lech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
+      // { name: "Rüfikopf", url: "https://www.foto-webcam.eu/webcam/ruefikopf/", embed: "img", img: "https://www.foto-webcam.eu/webcam/ruefikopf/current/640.jpg" },
+      { name: "Rüfikopf", url: "https://www.foto-webcam.eu/page/kamera.html?cam=ruefikopf", embed: "img", img: "https://www.foto-webcam.eu/webcam/ruefikopf/current/640.jpg" },
+      // { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/webcam/lech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
+      { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/page/kamera.html?cam=lech", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech-Flühen", url: "https://webtv.feratel.com/webtv/?cam=5810&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "iframe" },
       { name: "Oberlech", url: "https://webtv.feratel.com/webtv/?cam=5812&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
@@ -218,7 +221,8 @@
       { name: "Stuben", url: "https://stuben.panomax.com/?hotspot=0", embed: "iframe" },
       // https://www.feratel.com/nl/webcams/oostenrijk/vorarlberg/stuben-am-arlberg-albona-5840
 
-      { name: "Knitteltirol", url: "https://www.knitteltirol.at/files/content/webcam/webcam.jpg", embed: "img", img: "https://www.knitteltirol.at/files/content/webcam/webcam.jpg" }
+      { name: "Knitteltirol", url: "https://www.knitteltirol.at/files/content/webcam/webcam.jpg", embed: "img", img: "https://www.knitteltirol.at/files/content/webcam/webcam.jpg" },
+
     ];
 
     const grid = document.getElementById("grid");
@@ -246,6 +250,8 @@
         media.loading = "lazy";
         media.title = c.name;
         media.setAttribute("scrolling", "no");
+        media.tabIndex = -1;
+        media.inert = true;
       }
       a.appendChild(media);
 
@@ -273,9 +279,12 @@
     document.querySelectorAll(".tile").forEach(t => ro.observe(t));
 
     // Beelden elke 2 minuten verversen 60000 ms * 2 = 120000 ms
-    setInterval(() => { document.querySelectorAll("img[data-src]").forEach(i => i.src = bust(i.dataset.src)); }, 120000);
+    const min = 60000;
+    const sec = 1000;
+    setInterval(() => { document.querySelectorAll("img[data-src]").forEach(i => i.src = bust(i.dataset.src)); }, 1*min);
+    
   </script>
-  <footer style="padding: 0 20px 40px; ">  
+  <footer style="padding: 10px 20px 40px; background: #282828;">  
     <small>Pistekaart   
       <a class="one" 
            href="https://winter.intermaps.com/warth_schroecken?show=lifts,slopes,resto" 
@@ -285,8 +294,6 @@
            href="https://skiarlberg.intermaps.com/skiarlberg?show=lifts,slopes&amp&lang=de&amp&zoomCalculationMode=fill&amp&pos=1500_0_18&amp&ctrlZoom=true" 
            target="_blank" rel="noopener noreferrer">
           Arlberg</a>
-
-          <!-- <p>&nbsp;</p> -->
     </small>   
   </footer>
 </body>
