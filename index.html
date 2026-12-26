@@ -5,17 +5,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Webcams Warth and surroundings</title>
+  <!-- <meta http-equiv = "refresh" content = "0; url = https://example.com"/> -->
   <style>
     :root {
       --bg: #10151c;
       --card: #1a222d;
       --text: #eef2f6;
       --accent: #5ec2ff;
+      --link: #6b99ab;
+      --link-visited: #6b99ab;
+      --link-hover: #a3c0cb;
     }
 
     * {
       box-sizing: border-box;
     }
+    
+    a.one { 
+      text-decoration: overline;     
+      padding: 0 2px;
+    
+    }
+    a.one:link { color: var(--link); }
+    a.one:visited { color: var(--link-visited); }
+    a.one:hover { color: var(--link-hover); }
+  
 
     body {
       margin: 0;
@@ -150,7 +164,7 @@
 
 <body>
   <header>
-    <h1>Webcams · Warth and surroundin&#487&#287s ·</h1>
+    <h1>Webcams · Warth and surroundin&#487s ·</h1>
     <small>
       <label class="tile-target" for="tile-target">
         Click on a webcam to open it in
@@ -260,6 +274,20 @@
     // Beelden elke 2 minuten verversen 60000 ms * 2 = 120000 ms
     setInterval(() => { document.querySelectorAll("img[data-src]").forEach(i => i.src = bust(i.dataset.src)); }, 120000);
   </script>
+  <footer style="padding: 0 20px 40px; ">  
+    <small>Pistekaart   
+      <a class="one" 
+           href="https://winter.intermaps.com/warth_schroecken?show=lifts,slopes,resto" 
+           target="_blank" rel="noopener noreferrer">
+          Warth</a>
+        <a class="one" 
+           href="https://skiarlberg.intermaps.com/skiarlberg?show=lifts,slopes&amp&lang=de&amp&zoomCalculationMode=fill&amp&pos=1500_0_18&amp&ctrlZoom=true" 
+           target="_blank" rel="noopener noreferrer">
+          Arlberg</a>
+
+          <!-- <p>&nbsp;</p> -->
+    </small>   
+  </footer>
 </body>
 
 </html>
