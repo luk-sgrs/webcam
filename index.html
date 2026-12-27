@@ -284,8 +284,13 @@
     setInterval(() => { document.querySelectorAll("img[data-src]").forEach(i => i.src = bust(i.dataset.src)); }, 1*min);
     
   </script>
-  <footer style="padding: 10px 20px 40px; background: #282828;">  
-    <small>Pistekaart   
+</body>
+<footer style="padding: 10px 20px 40px; background: #282828;">  
+    <small>
+      <a class="one" 
+         href="maps.html" target="_blank" rel="noopener noreferrer">
+        Pistekaart
+      </a>
       <a class="one" 
            href="https://winter.intermaps.com/warth_schroecken?show=lifts,slopes,resto" 
            target="_blank" rel="noopener noreferrer">
@@ -295,7 +300,5 @@
            target="_blank" rel="noopener noreferrer">
           Arlberg</a>
     </small>   
-  </footer>
-</body>
-
+</footer>
 </html>
