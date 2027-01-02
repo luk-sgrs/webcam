@@ -178,8 +178,6 @@
   </header>
   <main class="grid" id="grid"></main>
   <script>
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
     const formatLastModified = value => {
       const date = new Date(value);
       const pad = number => String(number).padStart(2, "0");
@@ -213,7 +211,7 @@
       // { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/webcam/lech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/page/kamera.html?cam=lech", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech-Flühen", url: "https://webtv.feratel.com/webtv/?cam=5810&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
-      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com", embed: "iframe" },
+      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "iframe" },
       { name: "Oberlech", url: "https://webtv.feratel.com/webtv/?cam=5812&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Trittkopf", url: "https://webtv.feratel.com/webtv/?cam=5811&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Seekopf", url: "https://webtv.feratel.com/webtv/?cam=5813&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
@@ -252,9 +250,8 @@
         media.loading = "lazy";
         media.title = c.name;
         media.setAttribute("scrolling", "no");
-        media.tabIndex = -1;
-        media.inert = true;
-        // media.sandbox = "allow-scripts" ; // "allow-scripts allow-same-origin allow-popups allow-forms";
+        media.setAttribute("tabindex", "-1");
+        media.setAttribute("inert", "");
       }
       a.appendChild(media);
 
@@ -270,6 +267,33 @@
     tileTarget.addEventListener("change", () => {
       document.querySelectorAll(".tile").forEach(tile => { tile.target = tileTarget.value; });
     });
+
+    // Prevent focus stealing from iframes, including delayed autofocus after load.
+    let lastPageFocus = tileTarget;
+    const preventIframeFocus = () => {
+      const active = document.activeElement;
+      if (active && active.matches("iframe")) {
+        active.blur();
+        if (lastPageFocus && lastPageFocus.isConnected && !lastPageFocus.matches("iframe")) {
+          lastPageFocus.focus({ preventScroll: true });
+        } else {
+          tileTarget.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    document.addEventListener("focusin", event => {
+      if (event.target.matches("iframe")) {
+        preventIframeFocus();
+      } else {
+        lastPageFocus = event.target;
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      setTimeout(preventIframeFocus, 0);
+    });
+    setInterval(preventIframeFocus, 250);
 
     // Iframes (1280x720) verkleinen zodat ze precies in hun tegel passen
     const RENDER_W = 1280;
