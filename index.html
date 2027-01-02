@@ -211,7 +211,7 @@
       // { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/webcam/lech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/page/kamera.html?cam=lech", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech-Flühen", url: "https://webtv.feratel.com/webtv/?cam=5810&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
-      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "iframe" },
+      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "img", img: "https://live-image.panomax.com/cams/9/recent_reduced.jpg" },
       { name: "Oberlech", url: "https://webtv.feratel.com/webtv/?cam=5812&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Trittkopf", url: "https://webtv.feratel.com/webtv/?cam=5811&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Seekopf", url: "https://webtv.feratel.com/webtv/?cam=5813&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
@@ -269,26 +269,14 @@
     });
 
     // Prevent focus stealing from iframes, including delayed autofocus after load.
-    let lastPageFocus = tileTarget;
     const preventIframeFocus = () => {
       const active = document.activeElement;
       if (active && active.matches("iframe")) {
         active.blur();
-        if (lastPageFocus && lastPageFocus.isConnected && !lastPageFocus.matches("iframe")) {
-          lastPageFocus.focus({ preventScroll: true });
-        } else {
-          tileTarget.focus({ preventScroll: true });
-        }
       }
     };
 
-    document.addEventListener("focusin", event => {
-      if (event.target.matches("iframe")) {
-        preventIframeFocus();
-      } else {
-        lastPageFocus = event.target;
-      }
-    });
+    document.addEventListener("focusin", preventIframeFocus);
 
     window.addEventListener("blur", () => {
       setTimeout(preventIframeFocus, 0);
