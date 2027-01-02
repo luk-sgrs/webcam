@@ -211,7 +211,7 @@
       // { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/webcam/lech/", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech am ArlBerg", url: "https://www.foto-webcam.eu/page/kamera.html?cam=lech", embed: "img", img: "https://www.foto-webcam.eu/webcam/lech/current/640.jpg" },
       { name: "Lech-Flühen", url: "https://webtv.feratel.com/webtv/?cam=5810&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
-      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "img", img: "https://live-image.panomax.com/cams/9/recent_reduced.jpg" },
+      { name: "Oberlech - Goldener Berg", url: "https://goldenerberg.panomax.com/?hotspot=0", embed: "img", img: "https://live-image.panomax.com/cams/9/recent_reduced.jpg", objectPosition: "70% center" },
       { name: "Oberlech", url: "https://webtv.feratel.com/webtv/?cam=5812&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Trittkopf", url: "https://webtv.feratel.com/webtv/?cam=5811&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
       { name: "Seekopf", url: "https://webtv.feratel.com/webtv/?cam=5813&design=v5&c0=0&c2=1&lg=nl&s=0", embed: "iframe" },
@@ -242,6 +242,7 @@
         media = document.createElement("img");
         media.alt = c.name;
         media.loading = "lazy";
+        if (c.objectPosition) media.style.objectPosition = c.objectPosition;
         media.src = bust(c.img);
         media.dataset.src = c.img;
       } else {
